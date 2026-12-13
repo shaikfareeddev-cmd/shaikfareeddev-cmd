@@ -1,6 +1,6 @@
-## Data Engineer
+## Data Engineer · Data & ML Pipelines
 
-**SQL · Python · Power BI · Azure** &nbsp;|&nbsp; Building reliable pipelines from raw files to star schemas and dashboards
+**SQL · Python · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build data pipelines that are tested end to end, from raw files to dashboards and ML models.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
 ![Open to work](https://img.shields.io/badge/Open%20to-Data%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
@@ -9,11 +9,25 @@
 
 ### About
 
-- Build end-to-end data pipelines: ingestion, staging, dimensional modelling and reporting
-- Work comfortably with large datasets, most recently a 33.7M-row fact table
-- Treat data quality as part of the job: every load is reconciled with row-count checks
-- Present results clearly in Power BI
-- Currently learning dbt, Apache Airflow and Azure (DP-900 in progress)
+I'm a data engineer who likes the whole path from messy source data to a result someone can act on. My projects cover:
+
+- **Data warehousing:** ingesting 2.2 GB of raw CSVs into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
+- **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
+- **Applied machine learning:** forecasting with scikit-learn, computer vision with PyTorch, and cost-sensitive models for imbalanced sensor data
+- **Data quality and honest evaluation:** row-count reconciliation within 0.003%, leakage-safe pipelines and group-aware splits
+
+Currently learning dbt, Apache Airflow and Azure (DP-900 in progress).
+
+---
+
+### At a glance
+
+| Project | Focus | Result |
+|---|---|---|
+| [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public) | Data warehousing, BI | 33.7M-row fact table, validated within 0.003% |
+| [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | 1M+ flight records through a bronze/silver/gold pipeline |
+| [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 96.8% on the TU Berlin ML Hackathon leaderboard |
+| [Semiconductor Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction) | Imbalanced, cost-sensitive ML | 20 of 21 defects caught, ~60% lower error cost |
 
 ---
 
@@ -105,10 +119,11 @@ flowchart LR
 
 | Area | Tools |
 |---|---|
-| Databases & SQL | MySQL, DuckDB, dimensional modelling (star schema) |
+| Data engineering | ETL/ELT, staging layers, medallion architecture (bronze/silver/gold), dimensional modelling (star schema), data validation |
+| Databases & SQL | MySQL, DuckDB, SQL |
 | Programming | Python, SQL, JavaScript, PowerShell |
 | Data processing | pandas, NumPy, Apache Parquet |
-| Machine learning | scikit-learn, imbalanced-learn, PyTorch, computer vision (ConvNeXt, Swin), Monte Carlo simulation |
+| Machine learning | scikit-learn, imbalanced-learn, PyTorch, computer vision (ConvNeXt, Swin), forecasting, Monte Carlo simulation |
 | APIs & apps | FastAPI, Streamlit, Three.js |
 | BI & reporting | Power BI |
 | Tools | Git, GitHub, VS Code |
