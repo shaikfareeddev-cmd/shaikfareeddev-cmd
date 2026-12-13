@@ -80,6 +80,25 @@ flowchart LR
 
 **Stack:** Python · PyTorch · ConvNeXt · Swin Transformer
 
+#### [Semiconductor Manufacturing Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction)
+
+Cost-sensitive, leakage-safe ML pipeline that predicts production defects from 590 sensor signals.
+
+```mermaid
+flowchart LR
+    A[590 sensor<br/>signals] --> B[Leakage-safe<br/>preprocessing pipeline]
+    B --> C[Imbalance handling<br/>imbalanced-learn]
+    C --> D[Classifier<br/>scikit-learn]
+    D --> E[Cost-based<br/>threshold tuning]
+```
+
+- Leakage-safe pipeline: all preprocessing is fitted on training data only
+- Handles a heavily imbalanced target with imbalanced-learn
+- Decision threshold tuned on error cost instead of accuracy
+- Catches 20 of 21 defects on the hold-out test set and cuts error cost by about 60% compared with the default threshold
+
+**Stack:** Python · scikit-learn · imbalanced-learn · pandas
+
 ---
 
 ### Technical skills
@@ -89,7 +108,7 @@ flowchart LR
 | Databases & SQL | MySQL, DuckDB, dimensional modelling (star schema) |
 | Programming | Python, SQL, JavaScript, PowerShell |
 | Data processing | pandas, NumPy, Apache Parquet |
-| Machine learning | scikit-learn, PyTorch, computer vision (ConvNeXt, Swin), Monte Carlo simulation |
+| Machine learning | scikit-learn, imbalanced-learn, PyTorch, computer vision (ConvNeXt, Swin), Monte Carlo simulation |
 | APIs & apps | FastAPI, Streamlit, Three.js |
 | BI & reporting | Power BI |
 | Tools | Git, GitHub, VS Code |
