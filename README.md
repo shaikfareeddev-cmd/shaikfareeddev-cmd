@@ -61,6 +61,25 @@ flowchart LR
 
 **Stack:** Python · pandas · DuckDB · Parquet · scikit-learn · FastAPI · Streamlit · Three.js
 
+#### [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification)
+
+Computer-vision model that classifies cloud types from all-sky camera images, built at the TU Berlin ML Hackathon.
+
+```mermaid
+flowchart LR
+    A[All-sky<br/>images] --> B[Group-aware<br/>train/val split]
+    B --> C[ConvNeXt + Swin<br/>PyTorch]
+    C --> D[Test-time augmentation<br/>8 views]
+    D --> E[Prediction<br/>96.8% leaderboard]
+```
+
+- Fine-tuned ConvNeXt and Swin Transformer models in PyTorch
+- Group-aware split to prevent leakage between similar images
+- Test-time augmentation over 8 views per image
+- 0.962 on the held-out set and 96.8% on the hackathon leaderboard
+
+**Stack:** Python · PyTorch · ConvNeXt · Swin Transformer
+
 ---
 
 ### Technical skills
@@ -70,7 +89,7 @@ flowchart LR
 | Databases & SQL | MySQL, DuckDB, dimensional modelling (star schema) |
 | Programming | Python, SQL, JavaScript, PowerShell |
 | Data processing | pandas, NumPy, Apache Parquet |
-| Machine learning | scikit-learn, Monte Carlo simulation |
+| Machine learning | scikit-learn, PyTorch, computer vision (ConvNeXt, Swin), Monte Carlo simulation |
 | APIs & apps | FastAPI, Streamlit, Three.js |
 | BI & reporting | Power BI |
 | Tools | Git, GitHub, VS Code |
