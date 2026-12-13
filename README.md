@@ -1,15 +1,15 @@
-## Data Engineer · Data & ML Pipelines
+## Data & ML Engineer
 
-**SQL · Python · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build data pipelines that are tested end to end, from raw files to dashboards and ML models.
+**SQL · Python · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build tested data pipelines and ML models, from raw files to dashboards and predictions.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
-![Open to work](https://img.shields.io/badge/Open%20to-Data%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
+![Open to work](https://img.shields.io/badge/Open%20to-Data%20%26%20ML%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
 
 ---
 
 ### About
 
-I'm a data engineer who likes the whole path from messy source data to a result someone can act on. My projects cover:
+I'm a data & ML engineer who likes the whole path from messy source data to a result someone can act on. My projects cover:
 
 - **Data warehousing:** ingesting 2.2 GB of raw CSVs into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
 - **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
