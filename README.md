@@ -1,6 +1,6 @@
 ## Data & ML Engineer
 
-**SQL · Python · Airflow · dbt · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build tested data pipelines and ML models, from raw files to dashboards and predictions.
+**Python · SQL · Airflow · dbt · PostgreSQL · Docker · Power BI · PyTorch** &nbsp;|&nbsp; I build orchestrated, tested data pipelines and the ML models and dashboards that run on them.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
 ![Open to work](https://img.shields.io/badge/Open%20to-Data%20%26%20ML%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
@@ -9,7 +9,7 @@
 
 ### About
 
-I'm a data & ML engineer who likes the whole path from messy source data to a result someone can act on. My projects cover:
+I'm a data & ML engineer who likes the whole path from messy source data to a result someone can act on. Across five public projects I have:
 
 - **Data warehousing:** loading 33.9M raw pick records into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
 - **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
@@ -25,15 +25,38 @@ Currently learning Microsoft Azure (DP-900 in progress).
 
 | Project | Focus | Result |
 |---|---|---|
+| [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Orchestration (Airflow), dbt, CI | Daily incremental loads, 29 dbt tests; renewable share fell from 48% to 21%, prices peaked above 900 EUR/MWh |
 | [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public) | Data warehousing, BI | 33.7M-row fact table, validated within 0.003% |
 | [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | 1M+ flight records through a bronze/silver/gold pipeline |
 | [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 96.8% on the TU Berlin ML Hackathon leaderboard |
 | [Semiconductor Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction) | Imbalanced, cost-sensitive ML | 20 of 21 defects caught, ~60% lower error cost |
-| [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Orchestration, dbt, data quality | Daily incremental pipeline with 29 dbt data tests and CI |
 
 ---
 
 ### Featured projects
+
+#### [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline)
+
+Daily batch pipeline that joins Germany's hourly electricity data (SMARD, Bundesnetzagentur) with weather data (Open-Meteo), orchestrated by Airflow and modelled with dbt.
+
+```mermaid
+flowchart LR
+    A[SMARD + Open-Meteo<br/>public APIs] --> B[Landing zone<br/>raw JSON]
+    B --> C[(Postgres<br/>raw schema)]
+    C --> D[dbt staging<br/>+ incremental marts]
+    D --> E[Streamlit<br/>dashboard]
+    F{{Airflow<br/>daily DAG}} -.-> B
+    F -.-> C
+    F -.-> D
+```
+
+- Airflow 3 DAG that processes one day per run, with retries and backfills
+- Idempotent loads: re-running a day gives the same result, so retries are safe
+- Incremental dbt fact table that rebuilds only the hours that changed, with 29 data tests
+- Findings: the renewable share fell from 48% to 21%, and prices peaked above 900 EUR/MWh
+- Runs with one `docker compose` command; GitHub Actions runs lint, tests and `dbt build` on every push
+
+**Stack:** Python · Apache Airflow · dbt · PostgreSQL · Docker Compose · Streamlit · GitHub Actions
 
 #### [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public)
 
@@ -114,28 +137,6 @@ flowchart LR
 - Catches 20 of 21 defects on the hold-out test set and cuts error cost by about 60% compared with the default threshold
 
 **Stack:** Python · scikit-learn · imbalanced-learn · pandas
-
-#### [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline)
-
-Daily batch pipeline that joins Germany's hourly electricity data (SMARD, Bundesnetzagentur) with weather data (Open-Meteo), orchestrated by Airflow and modelled with dbt.
-
-```mermaid
-flowchart LR
-    A[SMARD + Open-Meteo<br/>public APIs] --> B[Landing zone<br/>raw JSON]
-    B --> C[(Postgres<br/>raw schema)]
-    C --> D[dbt staging<br/>+ incremental marts]
-    D --> E[Streamlit<br/>dashboard]
-    F{{Airflow<br/>daily DAG}} -.-> B
-    F -.-> C
-    F -.-> D
-```
-
-- Airflow 3 DAG that processes one day per run, with retries and backfills
-- Idempotent loads: re-running a day gives the same result, so retries are safe
-- Incremental dbt fact table that rebuilds only the hours that changed, with 29 data tests
-- Runs with one `docker compose` command; GitHub Actions runs lint, tests and `dbt build` on every push
-
-**Stack:** Python · Apache Airflow · dbt · PostgreSQL · Docker Compose · Streamlit · GitHub Actions
 
 ---
 
