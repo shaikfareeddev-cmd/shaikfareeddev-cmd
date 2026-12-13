@@ -51,22 +51,29 @@ flowchart LR
 
 #### ✈️ [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public)
 
-Aviation operations analytics and disruption simulator built on **public EUROCONTROL / OPDI flight data** (1M+ raw records).
+Airport operations analytics and disruption simulator built on **public EUROCONTROL / OPDI flight data** (1M+ raw records): a medallion data pipeline, ML traffic forecasting, Monte Carlo risk analysis, recovery optimisation, a FastAPI backend and an interactive 3D airport view.
 
 ```mermaid
 flowchart LR
     A[OPDI flight data<br/>+ OpenStreetMap] --> B[(Bronze)]
     B --> C[(Silver)]
-    C --> D[Traffic<br/>forecasting]
-    C --> E[Monte Carlo<br/>disruption scenarios]
-    D --> F[Recovery scheduling<br/>+ dashboard]
-    E --> F
+    C --> D[(Gold<br/>DuckDB · Parquet)]
+    D --> E[ML forecasting<br/>scikit-learn]
+    D --> F[Monte Carlo<br/>disruption scenarios]
+    E --> G[FastAPI + WebSockets<br/>recovery engine]
+    F --> G
+    G --> H[Streamlit dashboard<br/>+ Three.js 3D view]
 ```
 
 <p>
   <img src="https://img.shields.io/badge/Raw%20records-1M%2B-0f2027?style=flat-square" />
   <img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white" />
-  <img src="https://img.shields.io/badge/Machine%20Learning-forecasting-6f42c1?style=flat-square" />
+  <img src="https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white" />
+  <img src="https://img.shields.io/badge/DuckDB-FFF000?style=flat-square&logo=duckdb&logoColor=black" />
+  <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=flat-square&logo=scikitlearn&logoColor=white" />
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white" />
+  <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=flat-square&logo=streamlit&logoColor=white" />
+  <img src="https://img.shields.io/badge/Three.js-000000?style=flat-square&logo=threedotjs&logoColor=white" />
   <img src="https://img.shields.io/badge/Simulation-Monte%20Carlo-e36209?style=flat-square" />
 </p>
 
@@ -76,6 +83,15 @@ flowchart LR
 
 | Category | Tools |
 |---|---|
+| **Databases & SQL** | <img src="https://img.shields.io/badge/MySQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white" alt="MySQL" /> <img src="https://img.shields.io/badge/DuckDB-FFF000?style=for-the-badge&logo=duckdb&logoColor=black" alt="DuckDB" /> |
+| **Programming** | <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white" alt="Python" /> <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black" alt="JavaScript" /> <img src="https://img.shields.io/badge/PowerShell-5391FE?style=for-the-badge" alt="PowerShell" /> |
+| **Data processing** | <img src="https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white" alt="pandas" /> <img src="https://img.shields.io/badge/NumPy-013243?style=for-the-badge&logo=numpy&logoColor=white" alt="NumPy" /> <img src="https://img.shields.io/badge/Apache%20Parquet-50ABF1?style=for-the-badge&logo=apacheparquet&logoColor=white" alt="Apache%20Parquet" /> |
+| **Machine learning** | <img src="https://img.shields.io/badge/scikit--learn-F7931E?style=for-the-badge&logo=scikitlearn&logoColor=white" alt="scikit--learn" /> <img src="https://img.shields.io/badge/Monte%20Carlo%20simulation-e36209?style=for-the-badge" alt="Monte Carlo" /> |
+| **APIs & apps** | <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" /> <img src="https://img.shields.io/badge/Streamlit-FF4B4B?style=for-the-badge&logo=streamlit&logoColor=white" alt="Streamlit" /> <img src="https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=threedotjs&logoColor=white" alt="Three.js" /> <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" /> |
+| **BI & visualization** | <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge" alt="Power BI" /> |
+| **Tools** | <img src="https://skillicons.dev/icons?i=git,github,vscode" height="32" alt="Git, GitHub, VS Code" /> |
+
+---|---|
 | **Databases & SQL** | <img src="https://skillicons.dev/icons?i=mysql" alt="MySQL" /> |
 | **Programming** | <img src="https://skillicons.dev/icons?i=py,powershell" alt="Python, PowerShell" /> |
 | **BI & Visualization** | <img src="https://img.shields.io/badge/Power%20BI-F2C811?style=for-the-badge" alt="Power BI" /> |
