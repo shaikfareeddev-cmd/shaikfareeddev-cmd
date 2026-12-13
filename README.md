@@ -11,7 +11,7 @@
 
 I'm a data & ML engineer who likes the whole path from messy source data to a result someone can act on. My projects cover:
 
-- **Data warehousing:** ingesting 2.2 GB of raw CSVs into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
+- **Data warehousing:** loading 33.9M raw pick records into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
 - **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
 - **Applied machine learning:** forecasting with scikit-learn, computer vision with PyTorch, and cost-sensitive models for imbalanced sensor data
 - **Data quality and honest evaluation:** row-count reconciliation within 0.003%, leakage-safe pipelines and group-aware splits
@@ -39,7 +39,7 @@ End-to-end data warehouse on 34M real warehouse pick records from an electrical 
 
 ```mermaid
 flowchart LR
-    A[Raw CSVs<br/>2.2 GB] --> B[(MySQL staging<br/>clean + enrich)]
+    A[Raw CSVs<br/>33.9M pick rows] --> B[(MySQL staging<br/>clean + enrich)]
     B --> C[(Star schema<br/>33.7M-row fact)]
     C --> D[(Monthly<br/>summary tables)]
     D --> E[Power BI<br/>3 pages · 9 KPIs]
