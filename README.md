@@ -1,6 +1,6 @@
 ## Data & ML Engineer
 
-**SQL · Python · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build tested data pipelines and ML models, from raw files to dashboards and predictions.
+**SQL · Python · Airflow · dbt · Power BI · PyTorch · Azure** &nbsp;|&nbsp; I build tested data pipelines and ML models, from raw files to dashboards and predictions.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
 ![Open to work](https://img.shields.io/badge/Open%20to-Data%20%26%20ML%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
@@ -13,10 +13,11 @@ I'm a data & ML engineer who likes the whole path from messy source data to a re
 
 - **Data warehousing:** loading 33.9M raw pick records into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
 - **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
+- **Orchestrated pipelines:** daily, idempotent Airflow loads into Postgres, incremental dbt models with data tests, Docker Compose and CI
 - **Applied machine learning:** forecasting with scikit-learn, computer vision with PyTorch, and cost-sensitive models for imbalanced sensor data
 - **Data quality and honest evaluation:** row-count reconciliation within 0.003%, leakage-safe pipelines and group-aware splits
 
-Currently learning dbt, Apache Airflow and Azure (DP-900 in progress).
+Currently learning Microsoft Azure (DP-900 in progress).
 
 ---
 
@@ -28,6 +29,7 @@ Currently learning dbt, Apache Airflow and Azure (DP-900 in progress).
 | [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | 1M+ flight records through a bronze/silver/gold pipeline |
 | [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 96.8% on the TU Berlin ML Hackathon leaderboard |
 | [Semiconductor Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction) | Imbalanced, cost-sensitive ML | 20 of 21 defects caught, ~60% lower error cost |
+| [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Orchestration, dbt, data quality | Daily incremental pipeline with 29 dbt data tests and CI |
 
 ---
 
@@ -113,24 +115,46 @@ flowchart LR
 
 **Stack:** Python · scikit-learn · imbalanced-learn · pandas
 
+#### [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline)
+
+Daily batch pipeline that joins Germany's hourly electricity data (SMARD, Bundesnetzagentur) with weather data (Open-Meteo), orchestrated by Airflow and modelled with dbt.
+
+```mermaid
+flowchart LR
+    A[SMARD + Open-Meteo<br/>public APIs] --> B[Landing zone<br/>raw JSON]
+    B --> C[(Postgres<br/>raw schema)]
+    C --> D[dbt staging<br/>+ incremental marts]
+    D --> E[Streamlit<br/>dashboard]
+    F{{Airflow<br/>daily DAG}} -.-> B
+    F -.-> C
+    F -.-> D
+```
+
+- Airflow 3 DAG that processes one day per run, with retries and backfills
+- Idempotent loads: re-running a day gives the same result, so retries are safe
+- Incremental dbt fact table that rebuilds only the hours that changed, with 29 data tests
+- Runs with one `docker compose` command; GitHub Actions runs lint, tests and `dbt build` on every push
+
+**Stack:** Python · Apache Airflow · dbt · PostgreSQL · Docker Compose · Streamlit · GitHub Actions
+
 ---
 
 ### Technical skills
 
 | Area | Tools |
 |---|---|
-| Data engineering | ETL/ELT, staging layers, medallion architecture (bronze/silver/gold), dimensional modelling (star schema), data validation |
-| Databases & SQL | MySQL, DuckDB, SQL |
+| Data engineering | Apache Airflow, dbt, ETL/ELT, incremental and idempotent loads, staging layers, medallion architecture (bronze/silver/gold), dimensional modelling (star schema), data validation |
+| Databases & SQL | PostgreSQL, MySQL, DuckDB, SQL |
 | Programming | Python, SQL, JavaScript, PowerShell |
 | Data processing | pandas, NumPy, Apache Parquet |
 | Machine learning | scikit-learn, imbalanced-learn, PyTorch, computer vision (ConvNeXt, Swin), forecasting, Monte Carlo simulation |
 | APIs & apps | FastAPI, Streamlit, Three.js |
 | BI & reporting | Power BI |
-| Tools | Git, GitHub, VS Code |
-| Learning | dbt, Apache Airflow, Microsoft Azure (DP-900) |
+| Tools | Docker, Docker Compose, GitHub Actions, Git, GitHub, VS Code |
+| Learning | Microsoft Azure (DP-900) |
 
 ---
 
 ### Next up
 
-Rebuilding the OBETA pipeline with dbt models and an Airflow DAG, then moving it to Azure.
+Moving the energy pipeline's warehouse and landing zone to Azure, and rebuilding the OBETA warehouse with dbt.
