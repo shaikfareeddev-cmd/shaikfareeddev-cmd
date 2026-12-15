@@ -1,23 +1,31 @@
-## Data & ML Engineer
+## AI Engineer · ML Engineer
 
-**Python · SQL · Airflow · dbt · PostgreSQL · Docker · Power BI · PyTorch** &nbsp;|&nbsp; I build orchestrated, tested data pipelines and the ML models and dashboards that run on them.
+**Python · LLMs & RAG · PyTorch · scikit-learn · Airflow · dbt · SQL · Azure** &nbsp;|&nbsp; I build AI and ML systems on top of reliable data pipelines, and I evaluate them honestly.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
-![Open to work](https://img.shields.io/badge/Open%20to-Data%20%26%20ML%20Engineer%20roles%20in%20Germany-2ea44f?style=flat-square)
+![Open to work](https://img.shields.io/badge/Open%20to-Werkstudent%20roles%20in%20AI%2C%20ML%20%26%20Data%20(Germany)-2ea44f?style=flat-square)
 
 ---
 
 ### About
 
-I'm a data & ML engineer who likes the whole path from messy source data to a result someone can act on. Across five public projects I have:
+M.Sc. student in Project Management and Data Science with nearly three years of industry experience in data engineering and analytics. I work across the whole path from raw data to a decision someone can trust:
 
-- **Data warehousing:** loading 33.9M raw pick records into MySQL, modelling a star schema with a 33.7M-row fact table, and reporting KPIs in Power BI
-- **Layered pipelines:** bronze, silver and gold layers with pandas, DuckDB and Parquet, served through a FastAPI backend
-- **Orchestrated pipelines:** daily, idempotent Airflow loads into Postgres, incremental dbt models with data tests, Docker Compose and CI
-- **Applied machine learning:** forecasting with scikit-learn, computer vision with PyTorch, and cost-sensitive models for imbalanced sensor data
-- **Data quality and honest evaluation:** row-count reconciliation within 0.003%, leakage-safe pipelines and group-aware splits
+- **GenAI & LLM applications:** local LLMs (Ollama), RAG with hybrid retrieval (BM25 + embeddings), OCR and document AI, built with GDPR privacy by design
+- **Machine learning & deep learning:** forecasting, cost-sensitive classification, and computer vision with PyTorch (ConvNeXt, Swin)
+- **Data engineering:** orchestrated pipelines with Airflow and dbt, Bronze-Silver-Gold lakehouses, star schemas, incremental loads
+- **Honest evaluation:** confidence intervals, significance tests, leakage-safe splits and automated data tests
 
-Currently learning Microsoft Azure (DP-900 in progress).
+---
+
+### Experience
+
+**Business & Data Analyst** (previously Data Associate) · Domain Elevators · Jun 2023 – Mar 2026
+
+- Built cloud data infrastructure on Azure (Data Factory, Databricks, Data Lake) and PostgreSQL
+- Automated ETL/ELT pipelines in Python, SQL and PySpark, cutting manual processing time by 40%
+- Designed a Bronze-Silver-Gold lakehouse on Databricks and optimised Snowflake queries on dimensional models
+- Built 15 Power BI dashboards and found 8–12% procurement cost savings across 30+ vendors
 
 ---
 
@@ -25,118 +33,98 @@ Currently learning Microsoft Azure (DP-900 in progress).
 
 | Project | Focus | Result |
 |---|---|---|
-| [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Orchestration (Airflow), dbt, CI | Daily incremental loads, 29 dbt tests; renewable share fell from 48% to 21%, prices peaked above 900 EUR/MWh |
-| [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public) | Data warehousing, BI | 33.7M-row fact table, validated within 0.003% |
-| [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | 1M+ flight records through a bronze/silver/gold pipeline |
-| [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 96.8% on the TU Berlin ML Hackathon leaderboard |
-| [Semiconductor Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction) | Imbalanced, cost-sensitive ML | 20 of 21 defects caught, ~60% lower error cost |
+| [AI Travel Refund Assistant](https://github.com/shaikfareeddev-cmd/ai-travel-refund-assistant) | Local LLM, RAG, OCR, GDPR | Receipts to a fully explained expense claim, evaluated with CIs and significance tests |
+| Pharma Operations Digital Twin | Lakehouse, digital twin, robotics | ISPE Hackathon, sponsored by Takeda |
+| [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | R² 0.90 forecasting; 38% fewer simulated delays |
+| [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 0.962 macro-F1 held-out, 96.8% on the TU Berlin ML Hackathon leaderboard |
+| [Germany Energy Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Airflow, dbt, CI | Daily incremental loads with 29 dbt data tests |
 
 ---
 
 ### Featured projects
 
-#### [German Energy & Weather Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline)
+#### [AI Travel Refund Assistant](https://github.com/shaikfareeddev-cmd/ai-travel-refund-assistant)
 
-Daily batch pipeline that joins Germany's hourly electricity data (SMARD, Bundesnetzagentur) with weather data (Open-Meteo), orchestrated by Airflow and modelled with dbt.
+Research prototype that turns travel receipts (photos, scans, PDFs) into a complete, fully explained expense claim, running entirely on local hardware.
 
 ```mermaid
 flowchart LR
-    A[SMARD + Open-Meteo<br/>public APIs] --> B[Landing zone<br/>raw JSON]
-    B --> C[(Postgres<br/>raw schema)]
-    C --> D[dbt staging<br/>+ incremental marts]
-    D --> E[Streamlit<br/>dashboard]
-    F{{Airflow<br/>daily DAG}} -.-> B
-    F -.-> C
-    F -.-> D
+    A[Receipts<br/>photos · scans · PDFs] --> B[OCR<br/>Tesseract]
+    B --> C[Mask personal data<br/>GDPR]
+    C --> D[Hybrid extraction<br/>local LLM + rules]
+    D --> E[Rules engine<br/>cited calculation]
+    E --> F[HR review<br/>human in the loop]
+    G[(Guidelines)] --> H[RAG assistant<br/>BM25 + embeddings]
+    H -.-> E
 ```
 
-- Airflow 3 DAG that processes one day per run, with retries and backfills
-- Idempotent loads: re-running a day gives the same result, so retries are safe
-- Incremental dbt fact table that rebuilds only the hours that changed, with 29 data tests
-- Findings: the renewable share fell from 48% to 21%, and prices peaked above 900 EUR/MWh
-- Runs with one `docker compose` command; GitHub Actions runs lint, tests and `dbt build` on every push
+- Hybrid extraction: a local LLM and rule-based extraction are cross-checked and grounded in the source text, so every field has a confidence score and an evidence snippet
+- RAG rules assistant with hybrid retrieval and rank fusion that answers only from the guidelines, enforces valid citations and abstains when a question is out of scope
+- Research-grade evaluation with bootstrap confidence intervals, McNemar tests and calibration. On poor scans, 93% of claims were complete but only 10% correct, which motivated the hybrid verification
+- Privacy by design (masking, pseudonymisation, retention purge), 36 pytest tests, GitHub Actions CI and Docker
 
-**Stack:** Python · Apache Airflow · dbt · PostgreSQL · Docker Compose · Streamlit · GitHub Actions
+**Stack:** Python · FastAPI · Ollama · Tesseract OCR · RAG · SQLite · Docker
 
-#### [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public)
+#### Pharmaceutical Operations Digital Twin with Robotic Orchestration
 
-End-to-end data warehouse on 34M real warehouse pick records from an electrical wholesaler, written in plain SQL and run with one command.
+ISPE Hackathon, sponsored by Takeda.
 
-```mermaid
-flowchart LR
-    A[Raw CSVs<br/>33.9M pick rows] --> B[(MySQL staging<br/>clean + enrich)]
-    B --> C[(Star schema<br/>33.7M-row fact)]
-    C --> D[(Monthly<br/>summary tables)]
-    D --> E[Power BI<br/>3 pages · 9 KPIs]
-```
+- Designed a central data lakehouse connecting SAP, LIMS, CMMS and industrial control systems
+- Built an interactive digital twin that simulates material movement across warehouse, manufacturing and laboratory areas, with simulated data flows for monitoring and traceability
+- Designed a vendor-independent robot fleet orchestration framework based on VDA 5050 for automated material transport
 
-- MySQL staging layer with typed, cleaned and enriched data
-- Star schema with surrogate and foreign keys; fact table of 33.7M rows
-- Row counts validated against the reference within 0.003%
-- Power BI report with 3 pages and 9 KPIs, built on pre-aggregated summary tables
+**Focus:** data lakehouse · VDA 5050 · SAP · LIMS · CMMS · simulation
 
-**Stack:** MySQL · SQL · PowerShell · Power BI
+#### [AeroOps AI: Airport Operations & Optimisation](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public)
 
-#### [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public)
-
-Airport operations analytics and disruption simulator built on public EUROCONTROL / OPDI flight data (1M+ raw records).
+Accel AI Innovate Hackathon. Airport operations analytics and disruption recovery built on public EUROCONTROL (OPDI) and OpenStreetMap data.
 
 ```mermaid
 flowchart LR
-    A[OPDI flight data<br/>+ OpenStreetMap] --> B[(Bronze)]
+    A[1.03M flight records<br/>OPDI + OSM] --> B[(Bronze)]
     B --> C[(Silver)]
     C --> D[(Gold<br/>DuckDB · Parquet)]
-    D --> E[ML forecasting<br/>scikit-learn]
+    D --> E[Forecasting<br/>Random Forest]
     D --> F[Monte Carlo<br/>disruption scenarios]
-    E --> G[FastAPI<br/>recovery engine]
+    E --> G[FastAPI + WebSockets<br/>recovery engine]
     F --> G
-    G --> H[Streamlit dashboard<br/>+ 3D airport view]
+    G --> H[Streamlit app<br/>+ Three.js 3D twin]
 ```
 
-- Medallion pipeline (bronze, silver, gold) using pandas, DuckDB and Parquet
-- Hourly traffic forecasting with scikit-learn (Random Forest, Gradient Boosting)
-- Monte Carlo risk analysis of runway closures and a recovery scheduling engine
-- FastAPI backend with WebSockets, Streamlit dashboard and a Three.js 3D view
+- Bronze-Silver-Gold ETL with Python, SQL, DuckDB and Parquet, from 1.03M raw records down to 12,735 airport movements
+- Compared six forecasting models and baselines; Random Forest reached validation R² 0.90 and MAE 2.72
+- Recovery algorithm with Monte Carlo simulation and greedy optimisation cut simulated delays by 38% across 30 scenarios
+- 3D digital twin in Three.js with a FastAPI + WebSockets backend and a Streamlit app
 
-**Stack:** Python · pandas · DuckDB · Parquet · scikit-learn · FastAPI · Streamlit · Three.js
+**Stack:** Python · SQL · DuckDB · Parquet · scikit-learn · FastAPI · Streamlit · Three.js
 
-#### [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification)
+#### [Cloud-Type Classification from Sky-Camera Images](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification)
 
-Computer-vision model that classifies cloud types from all-sky camera images, built at the TU Berlin ML Hackathon.
+TU Berlin ML Hackathon, built in one day as a team.
 
-```mermaid
-flowchart LR
-    A[All-sky<br/>images] --> B[Group-aware<br/>train/val split]
-    B --> C[ConvNeXt + Swin<br/>PyTorch]
-    C --> D[Test-time augmentation<br/>8 views]
-    D --> E[Prediction<br/>96.8% leaderboard]
-```
+- Classified fisheye all-sky images into 7 cloud types with an ensemble of fine-tuned ConvNeXt-Tiny and Swin-Tiny plus logistic regression on frozen pretrained (DINOv2) features
+- Prevented leakage between near-duplicate frames by clustering images into 457 groups and using grouped 5-fold cross-validation
+- 0.962 macro-F1 on held-out data and 96.8% on the public leaderboard, with 8-view test-time augmentation and pseudo-labelling
 
-- Fine-tuned ConvNeXt and Swin Transformer models in PyTorch
-- Group-aware split to prevent leakage between similar images
-- Test-time augmentation over 8 views per image
-- 0.962 on the held-out set and 96.8% on the hackathon leaderboard
+**Stack:** Python · PyTorch · ConvNeXt · Swin Transformer · DINOv2 · scikit-learn
 
-**Stack:** Python · PyTorch · ConvNeXt · Swin Transformer
+#### [Germany Energy Data Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline)
 
-#### [Semiconductor Manufacturing Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction)
+Daily batch pipeline joining German electricity data (SMARD) with weather data (Open-Meteo).
 
-Cost-sensitive, leakage-safe ML pipeline that predicts production defects from 590 sensor signals.
+- Airflow 3 DAG that loads one day per run into PostgreSQL, with retries and backfills
+- dbt models protected by 29 data tests, with incremental loads that rebuild only the hours whose source data changed
+- Full stack in Docker Compose, GitHub Actions CI, and a Streamlit dashboard on the modelled data
 
-```mermaid
-flowchart LR
-    A[590 sensor<br/>signals] --> B[Leakage-safe<br/>preprocessing pipeline]
-    B --> C[Imbalance handling<br/>imbalanced-learn]
-    C --> D[Classifier<br/>scikit-learn]
-    D --> E[Cost-based<br/>threshold tuning]
-```
+**Stack:** Python · Apache Airflow · dbt · PostgreSQL · Docker Compose · GitHub Actions · Streamlit
 
-- Leakage-safe pipeline: all preprocessing is fitted on training data only
-- Handles a heavily imbalanced target with imbalanced-learn
-- Decision threshold tuned on error cost instead of accuracy
-- Catches 20 of 21 defects on the hold-out test set and cuts error cost by about 60% compared with the default threshold
+---
 
-**Stack:** Python · scikit-learn · imbalanced-learn · pandas
+### More projects
+
+- [**Semiconductor Defect Prediction**](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction): cost-sensitive, leakage-safe ML on 590 sensor signals; catches 20 of 21 defects and cuts error cost by about 60%
+- [**North Sea Emergency**](https://github.com/shaikfareeddev-cmd/north-sea-emergency-simulation-game): multiplayer team-leadership simulation game for Agile and leadership training (Node.js)
+- [**OBETA SQL Data Warehouse**](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public): MySQL star schema with a 33.7M-row fact table, validated within 0.003%, reported in Power BI
 
 ---
 
@@ -144,18 +132,13 @@ flowchart LR
 
 | Area | Tools |
 |---|---|
-| Data engineering | Apache Airflow, dbt, ETL/ELT, incremental and idempotent loads, staging layers, medallion architecture (bronze/silver/gold), dimensional modelling (star schema), data validation |
-| Databases & SQL | PostgreSQL, MySQL, DuckDB, SQL |
-| Programming | Python, SQL, JavaScript, PowerShell |
-| Data processing | pandas, NumPy, Apache Parquet |
-| Machine learning | scikit-learn, imbalanced-learn, PyTorch, computer vision (ConvNeXt, Swin), forecasting, Monte Carlo simulation |
-| APIs & apps | FastAPI, Streamlit, Three.js |
-| BI & reporting | Power BI |
-| Tools | Docker, Docker Compose, GitHub Actions, Git, GitHub, VS Code |
-| Learning | Microsoft Azure (DP-900) |
+| GenAI & NLP | LLMs (Ollama), RAG, BM25 and embeddings, OCR (Tesseract), document AI, GDPR privacy by design |
+| Machine learning | scikit-learn, XGBoost, regression, classification, forecasting, cross-validation, cost-sensitive learning, hypothesis testing, Monte Carlo simulation |
+| Deep learning | PyTorch, transfer learning (ConvNeXt, Swin Transformer), test-time augmentation, model ensembling |
+| Data engineering | Apache Airflow, dbt, ETL/ELT, Bronze-Silver-Gold, data warehousing, star schemas, incremental loads, data testing |
+| Cloud | Azure (Data Factory, Databricks, Data Lake), Snowflake; AWS and GCP fundamentals |
+| Programming & data | Python (pandas, NumPy), SQL, PySpark, PostgreSQL, MySQL, DuckDB, SQLite |
+| Apps & DevOps | FastAPI, Streamlit, Docker, Docker Compose, GitHub Actions, pytest, Git |
+| BI | Power BI (DAX), Tableau, Excel (Power Query) |
 
----
-
-### Next up
-
-Moving the energy pipeline's warehouse and landing zone to Azure, and rebuilding the OBETA warehouse with dbt.
+**Languages:** English (C1), German (A2, studying towards B1), Telugu (native), Hindi (B2)
