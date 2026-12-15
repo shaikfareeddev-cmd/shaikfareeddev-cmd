@@ -38,6 +38,8 @@ M.Sc. student in Project Management and Data Science with nearly three years of 
 | [AeroOps AI](https://github.com/shaikfareeddev-cmd/AeroOps-AI-public) | Data pipeline, forecasting, simulation | R² 0.90 forecasting; 38% fewer simulated delays |
 | [Cloud-Type Classification](https://github.com/shaikfareeddev-cmd/ml-cloud-type-classification) | Computer vision | 0.962 macro-F1 held-out, 96.8% on the TU Berlin ML Hackathon leaderboard |
 | [Germany Energy Pipeline](https://github.com/shaikfareeddev-cmd/germany-energy-pipeline) | Airflow, dbt, CI | Daily incremental loads with 29 dbt data tests |
+| [SECOM Semiconductor Defect Prediction](https://github.com/shaikfareeddev-cmd/ml-semiconductor-defect-prediction) | Imbalanced, cost-sensitive ML | 20 of 21 defects caught, ~60% lower error cost |
+| [OBETA SQL Data Warehouse](https://github.com/shaikfareeddev-cmd/SQL-Data-Warehouse-project-public) | Data warehousing, Power BI | 33.7M-row fact table, validated within 0.003% |
 
 ---
 
