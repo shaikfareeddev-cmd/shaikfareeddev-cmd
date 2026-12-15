@@ -1,6 +1,6 @@
 ## AI Engineer · ML Engineer
 
-**Python · LLMs & RAG · PyTorch · scikit-learn · Airflow · dbt · SQL · Azure** &nbsp;|&nbsp; I build AI and ML systems on top of reliable data pipelines, and I evaluate them honestly.
+**Python · LLMs & RAG · PyTorch · scikit-learn · Airflow · dbt · SQL · Azure** &nbsp;|&nbsp; I build AI and ML systems on top of reliable data pipelines.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/shaikfareed2002/)
 ![Open to work](https://img.shields.io/badge/Open%20to-Werkstudent%20roles%20in%20AI%2C%20ML%20%26%20Data%20(Germany)-2ea44f?style=flat-square)
